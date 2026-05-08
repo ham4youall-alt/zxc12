@@ -1,0 +1,794 @@
+/* ===========================
+   RESET & BASE
+=========================== */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fde8f5;
+  overflow: hidden;
+  font-family: 'Press Start 2P', monospace;
+  touch-action: manipulation;
+}
+
+/* ===========================
+   CLOUD LAYER — larger, top/corners only
+=========================== */
+.cloud-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 60px;
+  opacity: 0.14;
+}
+
+.cloud::before,
+.cloud::after {
+  content: '';
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* Cloud 1 — top-left */
+.cloud-1 {
+  width: 300px; height: 75px;
+  top: 2%; left: -320px;
+  animation: cloud-drift 40s linear infinite;
+}
+.cloud-1::before { width: 130px; height: 100px; top: -50px; left: 25px; }
+.cloud-1::after  { width: 95px;  height: 80px;  top: -38px; left: 110px; }
+
+/* Cloud 2 — top area */
+.cloud-2 {
+  width: 360px; height: 88px;
+  top: 0%; left: -390px;
+  animation: cloud-drift 58s linear infinite 8s;
+}
+.cloud-2::before { width: 155px; height: 115px; top: -56px; left: 38px; }
+.cloud-2::after  { width: 105px; height: 88px;  top: -42px; left: 145px; }
+
+/* Cloud 3 — top-right corner */
+.cloud-3 {
+  width: 260px; height: 68px;
+  top: 3%; left: -280px;
+  animation: cloud-drift 46s linear infinite 18s;
+}
+.cloud-3::before { width: 110px; height: 88px;  top: -44px; left: 18px; }
+.cloud-3::after  { width: 82px;  height: 66px;  top: -30px; left: 100px; }
+
+/* Cloud 4 — upper band */
+.cloud-4 {
+  width: 310px; height: 78px;
+  top: 7%; left: -335px;
+  animation: cloud-drift 64s linear infinite 26s;
+}
+.cloud-4::before { width: 135px; height: 105px; top: -50px; left: 30px; }
+.cloud-4::after  { width: 92px;  height: 76px;  top: -36px; left: 130px; }
+
+/* Cloud 5 — top strip */
+.cloud-5 {
+  width: 270px; height: 72px;
+  top: 1%; left: -295px;
+  animation: cloud-drift 50s linear infinite 35s;
+}
+.cloud-5::before { width: 118px; height: 92px;  top: -46px; left: 22px; }
+.cloud-5::after  { width: 86px;  height: 70px;  top: -32px; left: 108px; }
+
+/* Cloud 6 — top-left offset */
+.cloud-6 {
+  width: 340px; height: 82px;
+  top: 5%; left: -365px;
+  animation: cloud-drift 54s linear infinite 12s;
+}
+.cloud-6::before { width: 145px; height: 110px; top: -54px; left: 32px; }
+.cloud-6::after  { width: 98px;  height: 82px;  top: -40px; left: 138px; }
+
+/* Cloud 7 — top area variation */
+.cloud-7 {
+  width: 290px; height: 74px;
+  top: 0%; left: -310px;
+  animation: cloud-drift 42s linear infinite 4s;
+}
+.cloud-7::before { width: 125px; height: 98px;  top: -48px; left: 26px; }
+.cloud-7::after  { width: 90px;  height: 72px;  top: -34px; left: 115px; }
+
+/* Cloud 8 — slow wide cloud */
+.cloud-8 {
+  width: 400px; height: 90px;
+  top: 9%; left: -430px;
+  animation: cloud-drift 72s linear infinite 22s;
+}
+.cloud-8::before { width: 165px; height: 120px; top: -58px; left: 40px; }
+.cloud-8::after  { width: 115px; height: 94px;  top: -44px; left: 158px; }
+
+@keyframes cloud-drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(calc(100vw + 460px)); }
+}
+
+/* ===========================
+   STAGE (3:4 CONTAINER)
+=========================== */
+.stage {
+  position: relative;
+  width: min(390px, 100vw);
+  height: min(520px, 100dvh);
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(160deg, #fff9fe 0%, #fce4f6 60%, #e8d9fb 100%);
+  border: 3px solid #d9a0e0;
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 4px #f5c6ff,
+    0 8px 40px rgba(180, 100, 220, 0.18),
+    0 2px 8px rgba(0,0,0,0.08);
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* On very small screens fill the viewport */
+@media (max-width: 420px) {
+  .stage {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+  body { background: #fce4f6; }
+}
+
+/* ===========================
+   SCENES
+=========================== */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s ease;
+}
+
+.scene.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.scene-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 24px 20px;
+  gap: 18px;
+  text-align: center;
+}
+
+/* ===========================
+   STAR DECO
+=========================== */
+.star-deco {
+  font-size: 22px;
+  color: #c97ee0;
+  animation: star-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes star-pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.8; }
+  50%       { transform: scale(1.25) rotate(20deg); opacity: 1; }
+}
+
+/* ===========================
+   TYPEWRITER
+=========================== */
+.typewriter {
+  font-size: clamp(8px, 2.5vw, 10px);
+  color: #5a2d7a;
+  line-height: 1.9;
+  min-height: 2em;
+  max-width: 86%;
+  text-align: center;
+}
+
+.birthday-text {
+  font-size: clamp(8px, 2.2vw, 9px);
+  color: #7b2fa0;
+  text-shadow: 0 0 12px rgba(200, 100, 255, 0.35);
+}
+
+/* ===========================
+   BUTTONS
+=========================== */
+.pixel-btn {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(8px, 2.2vw, 10px);
+  color: #fff;
+  background: linear-gradient(135deg, #c96ee0 0%, #9b44c8 100%);
+  border: none;
+  border-bottom: 4px solid #6e1fa0;
+  border-right: 4px solid #6e1fa0;
+  padding: 12px 22px;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: transform 0.1s, border-bottom-width 0.1s, opacity 0.6s;
+  image-rendering: pixelated;
+  letter-spacing: 1px;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.pixel-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #d98af0 0%, #ab5ed8 100%);
+}
+
+.pixel-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.pixel-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pixel-btn.fade-in {
+  animation: fade-in-up 0.6s ease forwards;
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===========================
+   CHARACTER IMAGES
+=========================== */
+.char {
+  display: block;
+  max-width: 54%;
+  max-height: 42%;
+  object-fit: contain;
+  image-rendering: auto;
+  margin: 0 auto;
+}
+
+/* Gentle Float */
+.float-char {
+  animation: gentle-float 3.5s ease-in-out infinite;
+}
+
+@keyframes gentle-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-4px); }
+}
+
+/* Float + Jump loop for Kuromi */
+.float-jump-char {
+  animation: kuromi-bounce 2.8s ease-in-out infinite;
+}
+
+@keyframes kuromi-bounce {
+  0%   { transform: translateY(0px); }
+  30%  { transform: translateY(-5px); }
+  50%  { transform: translateY(0px); }
+  65%  { transform: translateY(-2px); }
+  80%  { transform: translateY(0px); }
+  100% { transform: translateY(0px); }
+}
+
+/* ===========================
+   SCENE 6 - CINNAMOROLL
+=========================== */
+.scene-6-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.s6-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  z-index: 2;
+  /* Geser sedikit ke atas agar teks birthday tidak terlalu bawah */
+  margin-top: -8px;
+}
+
+.char-cinnamoroll {
+  max-width: 85%;
+  max-height: 65%;
+  display: block;
+  margin: 0 auto;
+}
+
+/* BALLOONS */
+.balloon-wrap {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+/* Balon di tengah vertikal scene, sisi kiri dan kanan */
+.balloon-left  { left: 4%;  top: 50%; transform: translateY(-60%); }
+.balloon-right { right: 4%; top: 50%; transform: translateY(-60%); }
+
+.balloon-left  { animation: balloon-sway-l 4s ease-in-out infinite; }
+.balloon-right { animation: balloon-sway-r 4.4s ease-in-out infinite; }
+
+@keyframes balloon-sway-l {
+  0%, 100% { transform: translateY(-60%) rotate(-4deg); }
+  50%       { transform: translateY(calc(-60% - 5px)) rotate(3deg); }
+}
+@keyframes balloon-sway-r {
+  0%, 100% { transform: translateY(-60%) rotate(4deg); }
+  50%       { transform: translateY(calc(-60% - 5px)) rotate(-3deg); }
+}
+
+.balloon {
+  width: 56px;
+  height: 68px;
+  border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+  position: relative;
+  box-shadow: inset -8px -8px 18px rgba(0,0,0,0.12);
+}
+
+.balloon-pink { background: radial-gradient(circle at 35% 35%, #ffb3e8, #e060b0); }
+.balloon-blue { background: radial-gradient(circle at 35% 35%, #b3d8ff, #6099e0); }
+
+.balloon-shine {
+  position: absolute;
+  width: 14px; height: 20px;
+  background: rgba(255,255,255,0.55);
+  border-radius: 50%;
+  top: 14px; left: 14px;
+  transform: rotate(-30deg);
+}
+
+.balloon-string {
+  width: 2px;
+  height: 48px;
+  background: rgba(120,80,160,0.4);
+  margin-top: 0;
+}
+
+/* CAKE */
+.cake-wrap { display: flex; justify-content: center; margin-top: -4px; transform: scale(1.7); transform-origin: top center; }
+
+.cake {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cake-top {
+  width: 54px; height: 20px;
+  background: linear-gradient(135deg, #ffc8e8, #ff9dd0);
+  border-radius: 4px 4px 0 0;
+  position: relative;
+}
+
+.cake-top::before {
+  content: '';
+  position: absolute;
+  top: -6px; left: 50%; transform: translateX(-50%);
+  width: 60px; height: 10px;
+  background: #fff0fa;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255,180,240,0.5);
+}
+
+.cake-bottom {
+  width: 66px; height: 22px;
+  background: linear-gradient(135deg, #ffe0f5, #ffbcee);
+  border-radius: 0 0 6px 6px;
+  border-top: 2px solid #f9a8dc;
+}
+
+.cake-candle {
+  position: absolute;
+  top: -28px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center;
+}
+
+.cake-candle::after {
+  content: '';
+  display: block;
+  width: 8px; height: 20px;
+  background: linear-gradient(to bottom, #ffe680, #ffcc00);
+  border-radius: 2px;
+}
+
+.candle-flame {
+  width: 9px; height: 14px;
+  background: radial-gradient(ellipse at 50% 80%, #fff176 10%, #ffb300 60%, #ff6f00 100%);
+  border-radius: 50% 50% 30% 30%;
+  animation: flame-flicker 0.9s ease-in-out infinite alternate;
+  margin-bottom: -2px;
+  box-shadow: 0 0 8px 3px rgba(255,180,0,0.5);
+}
+
+@keyframes flame-flicker {
+  from { transform: scaleX(1)   scaleY(1)   rotate(-3deg); }
+  to   { transform: scaleX(0.8) scaleY(1.1) rotate(3deg);  }
+}
+
+/* FIREWORKS CANVAS */
+.fireworks-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fw-canvas {
+  width: 100%; height: 100%;
+}
+
+/* ===========================
+   SCENE 7 - SNOOPY WALK
+=========================== */
+.snoopy-track {
+  width: 100%;
+  position: relative;
+  height: 120px;
+  overflow: visible;
+}
+
+.snoopy-walk {
+  position: absolute;
+  max-height: 180px;
+  max-width: 200px;
+  bottom: 0;
+  left: -140px;
+}
+
+/* scene 7 text — NO blink, clean static appearance until typewriter runs */
+#tw-7 {
+  animation: none !important;
+  opacity: 1;
+}
+.scene-9-inner {
+  position: relative;
+}
+
+.char-kuromi {
+  max-width: 52%;
+  max-height: 40%;
+  z-index: 2;
+}
+
+/* ===========================
+   SCENE 10 - PENGUINS
+=========================== */
+.penguins-row {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 8px;
+}
+
+.penguin {
+  max-width: 130px;
+  max-height: 160px;
+  animation-delay: 0.3s;
+}
+
+.penguins-row .penguin:first-child {
+  animation-delay: 0s;
+}
+
+.message-sequence {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 88%;
+}
+
+.msg-step { font-size: clamp(7px, 1.7vw, 9px); color: #6a2d82; }
+
+.letter-box {
+  background: rgba(255,255,255,0.7);
+  border: 2px dashed #d09ee0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  max-width: 100%;
+  text-align: left;
+}
+
+.letter-text {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(9px, 2.2vw, 12px);
+  color: #5a2060;
+  line-height: 1.7;
+}
+
+/* ===========================
+   SCENE 5 - GIFT BOX
+=========================== */
+.gift-box-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 120px;
+}
+
+.gift-box {
+  position: relative;
+  width: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gift-lid {
+  width: 90px; height: 26px;
+  background: linear-gradient(135deg, #e060d0, #a030b0);
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  transform-origin: bottom center;
+  transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 3;
+}
+
+.gift-lid.open {
+  transform: rotate(-40deg) translateY(-18px);
+}
+
+.gift-ribbon-h {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 6px;
+  background: #ffe680;
+  transform: translateY(-50%);
+}
+
+.gift-ribbon-bow {
+  position: absolute;
+  top: -10px; left: 50%; transform: translateX(-50%);
+  width: 28px; height: 16px;
+  background: #ffe680;
+  border-radius: 50%;
+  box-shadow: -14px 0 0 #ffe680;
+}
+
+.gift-body {
+  width: 90px; height: 64px;
+  background: linear-gradient(135deg, #f080e0, #c050c0);
+  border-radius: 0 0 8px 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gift-ribbon-v {
+  position: absolute;
+  top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 6px;
+  background: #ffe680;
+}
+
+.gift-glow {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,220,80,0.7) 0%, transparent 70%);
+  animation: glow-pulse 1s ease-in-out infinite;
+  z-index: 4;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%       { opacity: 1;   transform: scale(1.15); }
+}
+
+.gift-box.shaking {
+  animation: gift-shake 0.5s ease;
+}
+
+@keyframes gift-shake {
+  0%,100% { transform: translateX(0); }
+  15%     { transform: translateX(-5px) rotate(-2deg); }
+  30%     { transform: translateX(5px) rotate(2deg); }
+  45%     { transform: translateX(-4px) rotate(-1deg); }
+  60%     { transform: translateX(4px) rotate(1deg); }
+  75%     { transform: translateX(-2px); }
+}
+
+.gift-box.bounce {
+  animation: gift-bounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes gift-bounce {
+  0%   { transform: scale(1);    }
+  40%  { transform: scale(1.18) translateY(-8px); }
+  70%  { transform: scale(0.95) translateY(0); }
+  100% { transform: scale(1);    }
+}
+
+/* CONFETTI */
+.confetti-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti-fall 1.8s ease forwards;
+}
+
+@keyframes confetti-fall {
+  0%   { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translateY(120px) rotate(540deg) scale(0.5); }
+}
+
+.opening-msg {
+  font-size: clamp(7px, 1.7vw, 9px);
+  color: #8a30b0;
+  animation: blink-soft 1.2s ease-in-out infinite;
+}
+
+@keyframes blink-soft {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+/* ===========================
+   SCENE 11 - THANK YOU
+=========================== */
+.thank-you-scene {
+  position: relative;
+  overflow: hidden;
+}
+
+.thankyou-glow {
+  position: absolute;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,200,255,0.6) 0%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: ty-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes ty-glow {
+  0%, 100% { opacity: 0.5; transform: translate(-50%,-50%) scale(1); }
+  50%       { opacity: 1;   transform: translate(-50%,-50%) scale(1.12); }
+}
+
+@keyframes ty-fade-in {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* HEART RAIN */
+.hearts-rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.heart-drop {
+  position: absolute;
+  top: -30px;
+  font-size: 16px;
+  animation: heart-fall linear forwards;
+  opacity: 0.85;
+}
+
+@keyframes heart-fall {
+  from { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+  to   { transform: translateY(580px) rotate(360deg); opacity: 0; }
+}
+
+/* ===========================
+   NAUGHTY BUTTON (Scene 8)
+=========================== */
+
+/* Button is positioned absolute within .scene (which fills the stage) */
+.naughty-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  transform: translateX(-50%);
+  /* Smooth escape movement — no blink, pure position change */
+  transition: left 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+              top  0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+              bottom 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: none; /* no blink, no flicker */
+}
+
+/* When visible, always fully opaque — no opacity animation */
+.naughty-btn:not(.hidden) {
+  opacity: 1;
+}
+
+/* ===========================
+   CLOSE BUTTON (Scene 11)
+=========================== */
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 50%;
+  background: rgba(160, 60, 200, 0.35);
+  border: 2px solid rgba(200, 120, 240, 0.5);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background 0.2s, transform 0.15s;
+  font-family: sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.close-btn:hover  { background: rgba(160, 60, 200, 0.6); transform: scale(1.1); }
+.close-btn:active { transform: scale(0.92); }
+.close-btn.hidden { opacity: 0; pointer-events: none; }
+.close-btn.fade-in { animation: fade-in-up 0.8s ease forwards; }
+
+/* ===========================
+   FINAL TEXT (Scene 11)
+=========================== */
+.thankyou-text {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(14px, 4vw, 22px);
+  color: #7b22c0;
+  text-shadow:
+    0 0 18px rgba(220,100,255,0.6),
+    0 0 40px rgba(220,100,255,0.3);
+  animation: ty-fade-in 2s ease forwards;
+  z-index: 2;
+}
+
+/* Global hidden utility — berlaku untuk semua elemen */
+.hidden { display: none !important; }

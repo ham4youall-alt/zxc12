@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nothing</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Background music — started via JS after first interaction -->
+  <audio id="bg-music" src="assets/audio/music.mp3" loop preload="auto"></audio>
+</head>
+<body>
+
+  <!-- Cloud Layer -->
+  <div class="cloud-layer" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
+    <div class="cloud cloud-6"></div>
+    <div class="cloud cloud-7"></div>
+    <div class="cloud cloud-8"></div>
+  </div>
+
+  <!-- Main Stage -->
+  <div class="stage">
+
+    <!-- SCENE 1 -->
+    <div class="scene active" id="scene-1">
+      <div class="scene-inner">
+        <div class="star-deco">✦</div>
+        <p class="typewriter" id="tw-1">There is a secret message for you...</p>
+        <button class="pixel-btn hidden" id="btn-1">Click Me!</button>
+      </div>
+    </div>
+
+    <!-- SCENE 2 -->
+    <div class="scene" id="scene-2">
+      <div class="scene-inner">
+        <img src="assets/images/dinosaur.png" class="char float-char" alt="Dinosaur" />
+      </div>
+    </div>
+
+    <!-- SCENE 3 -->
+    <div class="scene" id="scene-3">
+      <div class="scene-inner">
+        <div class="star-deco">✦</div>
+        <p class="typewriter" id="tw-3"></p>
+        <button class="pixel-btn hidden" id="btn-3">next</button>
+      </div>
+    </div>
+
+    <!-- SCENE 4 -->
+    <div class="scene" id="scene-4">
+      <div class="scene-inner">
+        <img src="assets/images/fox.png" class="char float-char" alt="Fox" />
+      </div>
+    </div>
+
+    <!-- SCENE 5 - Gift Animation -->
+    <div class="scene" id="scene-5">
+      <div class="scene-inner">
+        <div class="star-deco">✦</div>
+        <p class="typewriter" id="tw-5">You Have a GIFT!</p>
+        <div class="gift-box-wrap" id="gift-box-wrap">
+          <div class="gift-box" id="gift-box">
+            <div class="gift-lid" id="gift-lid">
+              <div class="gift-ribbon-h"></div>
+              <div class="gift-ribbon-bow"></div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+            </div>
+            <div class="gift-glow hidden" id="gift-glow"></div>
+          </div>
+          <div class="confetti-container" id="confetti-container"></div>
+        </div>
+        <div id="opening-text" class="opening-msg hidden">Opening Gift....</div>
+        <button class="pixel-btn hidden" id="btn-5">Check It Out!</button>
+      </div>
+    </div>
+
+    <!-- SCENE 6 - Cinnamoroll Birthday -->
+    <div class="scene" id="scene-6">
+      <div class="scene-inner scene-6-inner">
+        <!-- Fireworks -->
+        <div class="fireworks-wrap">
+          <canvas id="fw-canvas-6" class="fw-canvas"></canvas>
+        </div>
+        <!-- Balloons -->
+        <div class="balloon-wrap balloon-left">
+          <div class="balloon balloon-pink">
+            <div class="balloon-shine"></div>
+          </div>
+          <div class="balloon-string"></div>
+        </div>
+        <div class="balloon-wrap balloon-right">
+          <div class="balloon balloon-blue">
+            <div class="balloon-shine"></div>
+          </div>
+          <div class="balloon-string"></div>
+        </div>
+        <!-- Center Content -->
+        <div class="s6-center">
+          <img src="assets/images/cinnamoroll.png" class="char char-cinnamoroll float-char" alt="Cinnamoroll" />
+          <div class="cake-wrap">
+            <div class="cake">
+              <div class="cake-candle">
+                <div class="candle-flame"></div>
+              </div>
+              <div class="cake-top"></div>
+              <div class="cake-bottom"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Text -->
+        <p class="typewriter birthday-text" id="tw-6"> </p>
+        <button class="pixel-btn hidden" id="btn-6">next →</button>
+      </div>
+    </div>
+
+    <!-- SCENE 7 - Snoopy Walk -->
+    <div class="scene" id="scene-7">
+      <div class="scene-inner">
+        <div class="snoopy-track">
+          <img src="assets/images/snoopy.png" class="char snoopy-walk" id="snoopy-img" alt="Snoopy" />
+        </div>
+        <p class="typewriter hidden" id="tw-7">huh? what's this? looks like snoopy has a message!</p>
+      </div>
+    </div>
+
+    <!-- SCENE 8 -->
+    <div class="scene" id="scene-8">
+      <div class="scene-inner">
+        <div class="star-deco">✦</div>
+        <p class="typewriter" id="tw-8"></p>
+      </div>
+      <!-- Button lives directly inside .scene so it can roam the full scene area -->
+      <button class="pixel-btn naughty-btn hidden" id="btn-8">open gift?</button>
+    </div>
+
+    <!-- SCENE 9 - Kuromi -->
+    <div class="scene" id="scene-9">
+      <div class="scene-inner scene-9-inner">
+        <div class="fireworks-wrap">
+          <canvas id="fw-canvas-9" class="fw-canvas"></canvas>
+        </div>
+        <img src="assets/images/kuromi.png" class="char char-kuromi float-jump-char" alt="Kuromi" />
+        <p class="typewriter birthday-text" id="tw-9"></p>
+        <button class="pixel-btn hidden" id="btn-9">next →</button>
+      </div>
+    </div>
+
+    <!-- SCENE 10 - Penguins + Message -->
+    <div class="scene" id="scene-10">
+      <div class="scene-inner">
+        <div class="penguins-row">
+          <img src="assets/images/penguin-left.png" class="char float-char penguin" alt="Penguin left" />
+          <img src="assets/images/penguin-right.png" class="char float-char penguin" alt="Penguin right" />
+        </div>
+        <div class="message-sequence" id="msg-seq">
+          <p class="typewriter hidden msg-step" id="msg-1">from me....</p>
+          <p class="typewriter hidden msg-step" id="msg-2">......to you</p>
+          <div class="letter-box hidden" id="msg-3">
+            <p class="letter-text" id="tw-10"></p>
+          </div>
+        </div>
+        <button class="pixel-btn hidden" id="btn-10">Yeeay 🎉</button>
+      </div>
+    </div>
+
+    <!-- SCENE 11 - Thank You -->
+    <div class="scene" id="scene-11">
+      <div class="scene-inner thank-you-scene">
+        <!-- Close / exit button -->
+        <button class="close-btn hidden" id="close-btn" title="Close">✕</button>
+        <div class="thankyou-glow"></div>
+        <p class="thankyou-text" id="tw-11"></p>
+        <div class="hearts-rain" id="hearts-rain"></div>
+      </div>
+    </div>
+
+  </div><!-- end .stage -->
+
+  <script src="script.js"></script>
+</body>
+</html>
